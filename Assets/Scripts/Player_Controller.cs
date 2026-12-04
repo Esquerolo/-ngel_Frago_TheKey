@@ -1,7 +1,8 @@
 using UnityEngine;
 
-public class NewMonoBehaviourScript : MonoBehaviour
+public class Player_Controller : MonoBehaviour
 {
+    [SerializeField] private float jumpSpeed = 5f;
 
     public float Speed = 5;
     public float gravity = -9.81f;
@@ -27,7 +28,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
         {
             if (Input.GetKey(KeyCode.Space))
             {
-                verticalspeed = 5f;
+                verticalspeed = jumpSpeed;
             }
         }
         verticalspeed += gravity * Time.deltaTime;
@@ -39,11 +40,11 @@ public class NewMonoBehaviourScript : MonoBehaviour
     {
         if(hit.gameObject.CompareTag("Collectable"))
         {
-            CollectableController collectable = hit.gameObject.GetComponent<CollectableController>();
-          if (!collectable.isCollected)
+            Collectable_Controller collectable = hit.gameObject.GetComponent<Collectable_Controller>();
+            if (!collectable.isCollected)
             {
                 collectable.isCollected = true;
-                game_Manager.CollectCoint++;
+                game_Manager.CollectCoin();
                 Destroy(hit.gameObject);
             }
         }
